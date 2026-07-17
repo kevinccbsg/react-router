@@ -3,7 +3,7 @@ import { sleep } from '@/lib/sleep';
 
 // ! Auth
 export const loginUser = async () => {
-  await sleep(1200);
+  await sleep(100);
   return {
     id: 'U1-12345',
     name: 'Fernando Herrera',
@@ -13,7 +13,7 @@ export const loginUser = async () => {
 };
 
 export const checkAuth = async (token: string) => {
-  await sleep(500);
+  await sleep(150);
 
   if (token !== 'token-1234567890') {
     throw new Error('Invalid token');
@@ -57,19 +57,21 @@ const fakeClients = {
 };
 
 export const getClients = async (): Promise<Client[]> => {
-  await sleep(500);
+  await sleep(150);
   return fakeClients.getClients();
 };
 
 export const getClient = async (id: string): Promise<Client> => {
-  await sleep(500);
+  await sleep(150);
   return fakeClients.getClient(id);
 };
 
 //! ====== Mensajes ======
 const fakeMessages = {
   records: {} as Record<string, Message[]>,
-  getMessages: (clientId: string) => fakeMessages.records[clientId] || [],
+  // Return a copy: the live array must never be handed to callers, otherwise
+  // the React Query cache holds the same reference addMessage mutates.
+  getMessages: (clientId: string) => [...(fakeMessages.records[clientId] || [])],
   getAllMessages: () => {
     return Object.values(fakeMessages.records)
       .flat()
@@ -86,17 +88,17 @@ const fakeMessages = {
 export const getClientMessages = async (
   clientId: string
 ): Promise<Message[]> => {
-  await sleep(300);
+  await sleep(100);
   return fakeMessages.getMessages(clientId);
 };
 
 export const getAllMessages = async (): Promise<Message[]> => {
-  await sleep(500);
+  await sleep(150);
   return fakeMessages.getAllMessages();
 };
 
 export const sendMessage = async (message: Omit<Message, 'id' | 'like'>) => {
-  await sleep(300);
+  await sleep(100);
   const newMessage: Message = {
     ...message,
     id: `M1-${Math.floor(10000 + Math.random() * 90000)}`,

@@ -13,7 +13,7 @@ import { checkAuth } from './fake/fake-data';
 // import ChatLayout from './chat/layout/ChatLayout';
 // import ChatPage from './chat/pages/ChatPage';
 const ChatLayout = lazy(async () => {
-  await sleep(1500);
+  await sleep(300);
   return import('./chat/layout/ChatLayout');
 });
 const ChatPage = lazy(async () => import('./chat/pages/ChatPage'));
@@ -22,12 +22,7 @@ const NoChatSelectedPage = lazy(
 );
 
 export const AppRouter = () => {
-  const {
-    data: user,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
+  const { data: user, isLoading } = useQuery({
     queryKey: ['user'],
     queryFn: () => {
       const token = localStorage.getItem('token');
