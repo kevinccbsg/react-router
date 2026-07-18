@@ -5,9 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:ci": "CI=true vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:ci": "npx twd-cli run",
+    "collect:coverage:text": "npx nyc report --reporter=text --temp-dir .nyc_output",
+    "collect:coverage:html": "npx nyc report --reporter=html --temp-dir .nyc_output",
+    "collect:coverage:lcov": "npx nyc report --reporter=lcov --temp-dir .nyc_output"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.2",
@@ -37,10 +42,13 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^15.15.0",
+    "nyc": "^18.0.0",
+    "twd-cli": "^1.3.0",
     "twd-js": "^1.8.2",
     "twd-relay": "^1.3.0",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.24.1",
-    "vite": "^6.2.0"
+    "vite": "^6.2.0",
+    "vite-plugin-istanbul": "^8.0.0"
   }
 }
