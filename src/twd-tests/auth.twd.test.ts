@@ -97,31 +97,4 @@ describe('Authentication', () => {
     });
   });
 
-  describe('access gates', () => {
-    // SKIPPED: twd.visit never remounts the app, and the ['user'] query is
-    // observed at the router root, so clearing token + cache mid-session does
-    // not reliably propagate to the rendered UI. Testing this redirect needs
-    // app-level state-management changes we've decided not to make.
-    it.skip('should redirect unauthenticated users to the login page', async () => {
-      // Protected route without a token
-      await twd.visit('/chat');
-      await screenDom.findByRole(
-        'heading',
-        { name: 'Welcome back' },
-        { timeout: 5000 }
-      );
-      await twd.url().should('contain.url', '/auth');
-
-      // Root and unknown routes also land on /auth
-      await twd.visit('/');
-      await twd.url().should('contain.url', '/auth');
-
-      await twd.visit('/does-not-exist');
-      await twd.url().should('contain.url', '/auth');
-      twd.should(
-        screenDom.getByRole('heading', { name: 'Welcome back' }),
-        'be.visible'
-      );
-    });
-  });
 });
